@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jackson King AI</title>
+<style>
+*{box-sizing:border-box} body{margin:0;min-height:100vh;color:#f5f1ff;font-family:Inter,Arial,sans-serif;background:#070713;overflow:hidden}
+body:before,body:after{content:"";position:fixed;width:620px;height:620px;border-radius:50%;filter:blur(110px);opacity:.32;z-index:-2;animation:float 12s ease-in-out infinite alternate}
+body:before{background:#742cff;top:-280px;left:-170px}body:after{background:#007eaa;bottom:-360px;right:-100px;animation-delay:-5s}
+@keyframes float{to{transform:translate(120px,90px) scale(1.15)}}
+.stars{position:fixed;inset:0;z-index:-1;background-image:radial-gradient(#b99aff88 1px,transparent 1px),radial-gradient(#51dfff66 1px,transparent 1px);background-size:87px 87px,137px 137px;background-position:0 0,40px 60px;mask-image:linear-gradient(to bottom,#000,transparent 95%)}
+.app{height:100dvh;max-width:1050px;margin:auto;padding:22px;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:13px;padding:13px 17px;border:1px solid #ffffff20;border-radius:18px;background:#111126bb;backdrop-filter:blur(18px);box-shadow:0 8px 40px #0005}
+.logo{height:44px;width:44px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#a855f7,#4f46e5);font-size:25px;font-weight:900;box-shadow:0 0 25px #914cff88}
+.brand{font-weight:850;letter-spacing:1.5px}.sub{font-size:10px;color:#b7a6e8;letter-spacing:2px;margin-top:4px}.online{margin-left:auto;color:#78f5bb;font-size:11px;letter-spacing:1px}
+.hero{text-align:center;padding:25px 10px 18px}.eyebrow{font-size:11px;letter-spacing:4px;color:#b79aff}.hero h1{font-size:clamp(28px,5vw,48px);margin:9px 0;background:linear-gradient(90deg,#fff,#c5a2ff,#6de3ff);color:transparent;background-clip:text}.hero p{margin:0;color:#aaa6c7;font-size:14px}
+.chat{flex:1;min-height:120px;overflow:auto;padding:22px;border:1px solid #9e72ff45;border-radius:24px;background:linear-gradient(145deg,#15152cdd,#0b1020e8);backdrop-filter:blur(20px);box-shadow:0 0 45px #713cff18,inset 0 1px #ffffff12}
+.msg{max-width:82%;padding:13px 16px;margin:0 0 15px;border-radius:17px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.ai{background:#252044;border:1px solid #9c79ff44;border-top-left-radius:5px}.you{margin-left:auto;background:linear-gradient(135deg,#6934b8,#3e48a4);border-top-right-radius:5px}.who{display:block;font-size:10px;font-weight:800;letter-spacing:1.5px;color:#c8adff;margin-bottom:6px}.you .who{color:#d8e5ff}
+.composer{margin-top:15px;padding:10px;display:flex;gap:10px;align-items:center;border:1px solid #a77bff70;border-radius:20px;background:#111126ed;box-shadow:0 0 30px #804bff20}
+textarea{flex:1;resize:none;max-height:110px;min-height:44px;border:0;outline:0;background:transparent;color:#fff;padding:12px;font:15px Arial}.send{border:0;border-radius:14px;padding:14px 20px;background:linear-gradient(135deg,#a855f7,#5651e8);color:white;font-weight:800;cursor:pointer;box-shadow:0 0 22px #8c4bff66}.send:disabled{opacity:.5;cursor:wait}
+.bottom{display:flex;justify-content:space-between;color:#77728f;font-size:10px;letter-spacing:1px;padding:11px 5px}.new{border:0;background:none;color:#c3a4ff;cursor:pointer;font-weight:bold}
+@media(max-width:600px){.app{padding:12px}.hero{padding:19px 5px}.chat{padding:14px}.msg{max-width:94%}.send{padding:13px}}
+</style>
+</head>
+<body><div class="stars"></div><main class="app">
+<header><div class="logo">J</div><div><div class="brand">JACKSON KING AI</div><div class="sub">YOUR PERSONAL AI ASSISTANT</div></div><div class="online">● READY</div></header>
+<section class="hero"><div class="eyebrow">✦ THE FUTURE OF CHAT ✦</div><h1>Welcome to Jackson King AI</h1><p>Your ideas. Your questions. One place to explore.</p></section>
+<section class="chat" id="chat" aria-live="polite"><div class="msg ai"><span class="who">JACKSON KING AI</span>Hello! I'm Jackson King AI. 👑<br>I'm ready to chat. Connect an AI API to enable intelligent answers.</div></section>
+<form class="composer" id="form"><textarea id="input" placeholder="Message Jackson King AI..." rows="1"></textarea><button class="send" id="send">SEND ➤</button></form>
+<div class="bottom"><span>✦ JACKSON KING AI · PYTHON/WEB PROJECT</span><button class="new" id="new">＋ NEW CHAT</button></div>
+</main>
+<script>
+const chat=document.getElementById('chat'),input=document.getElementById('input'),form=document.getElementById('form'),send=document.getElementById('send');
+function add(text,who){let d=document.createElement('div');d.className='msg '+(who==='YOU'?'you':'ai');let label=document.createElement('span');label.className='who';label.textContent=who;d.append(label,document.createTextNode(text));chat.append(d);chat.scrollTop=chat.scrollHeight}
+form.addEventListener('submit',e=>{e.preventDefault();let q=input.value.trim();if(!q)return;add(q,'YOU');input.value='';add('I received your message! To generate real AI answers, connect an AI service and API key. This page currently provides the working chat interface, not an independent AI model.','JACKSON KING AI')});
+document.getElementById('new').onclick=()=>{chat.innerHTML='';add("New chat started. What would you like to talk about?",'JACKSON KING AI')};
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
+</script></body></html>
